@@ -834,11 +834,13 @@ func (r ChannelAPIGetChannelPathRequest) Execute() (*ChannelPath, *http.Response
 /*
 GetChannelPath 指定したチャンネルパスを取得
 
-指定されたチャンネルのパスを取得します。
+指定されたチャンネルのパスを取得します。このapiの利用は現在非推奨です。
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param channelId チャンネルUUID
 	@return ChannelAPIGetChannelPathRequest
+
+Deprecated
 */
 func (a *ChannelAPIService) GetChannelPath(ctx context.Context, channelId string) ChannelAPIGetChannelPathRequest {
 	return ChannelAPIGetChannelPathRequest{
@@ -851,6 +853,8 @@ func (a *ChannelAPIService) GetChannelPath(ctx context.Context, channelId string
 // Execute executes the request
 //
 //	@return ChannelPath
+//
+// Deprecated
 func (a *ChannelAPIService) GetChannelPathExecute(r ChannelAPIGetChannelPathRequest) (*ChannelPath, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodGet
