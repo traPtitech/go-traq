@@ -20,7 +20,7 @@ var _ MappedNullable = &PatchUserGroupRequest{}
 // PatchUserGroupRequest ユーザーグループ編集リクエスト
 type PatchUserGroupRequest struct {
 	// グループ名
-	Name *string `json:"name,omitempty"`
+	Name *string `json:"name,omitempty" validate:"regexp=^[^@＠#＃:： 　\\\\r\\\\n\\\\v\\\\f\\\\x85  ]+$"`
 	// グループ説明
 	Description *string `json:"description,omitempty"`
 	// グループタイプ

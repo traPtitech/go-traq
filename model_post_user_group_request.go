@@ -22,7 +22,7 @@ var _ MappedNullable = &PostUserGroupRequest{}
 // PostUserGroupRequest ユーザーグループ作成リクエスト
 type PostUserGroupRequest struct {
 	// グループ名
-	Name string `json:"name"`
+	Name string `json:"name" validate:"regexp=^[^@＠#＃:： 　\\\\r\\\\n\\\\v\\\\f\\\\x85  ]+$"`
 	// 説明
 	Description string `json:"description"`
 	// グループタイプ
