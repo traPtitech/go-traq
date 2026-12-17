@@ -1552,7 +1552,7 @@ Name | Type | Description  | Notes
 
 ## ReadChannel
 
-> ReadChannel(ctx, channelId).Execute()
+> ReadChannel(ctx, channelId).Until(until).Execute()
 
 チャンネルを既読にする
 
@@ -1572,10 +1572,11 @@ import (
 
 func main() {
 	channelId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | チャンネルUUID
+	until := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 既読にする範囲の終点となるメッセージID（指定したメッセージを含む） (optional)
 
 	configuration := traq.NewConfiguration()
 	apiClient := traq.NewAPIClient(configuration)
-	r, err := apiClient.MeAPI.ReadChannel(context.Background(), channelId).Execute()
+	r, err := apiClient.MeAPI.ReadChannel(context.Background(), channelId).Until(until).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MeAPI.ReadChannel``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1599,6 +1600,7 @@ Other parameters are passed through a pointer to a apiReadChannelRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **until** | **string** | 既読にする範囲の終点となるメッセージID（指定したメッセージを含む） | 
 
 ### Return type
 

@@ -532,6 +532,13 @@ type NotificationAPIReadChannelRequest struct {
 	ctx        context.Context
 	ApiService *NotificationAPIService
 	channelId  string
+	until      *string
+}
+
+// 既読にする範囲の終点となるメッセージID（指定したメッセージを含む）
+func (r NotificationAPIReadChannelRequest) Until(until string) NotificationAPIReadChannelRequest {
+	r.until = &until
+	return r
 }
 
 func (r NotificationAPIReadChannelRequest) Execute() (*http.Response, error) {
@@ -541,7 +548,9 @@ func (r NotificationAPIReadChannelRequest) Execute() (*http.Response, error) {
 /*
 ReadChannel チャンネルを既読にする
 
-自分が未読のチャンネルを既読にします。
+自分の未読を指定したメッセージまで既読にします。until を省略するとチャンネル全体が対象です。
+メッセージは作成日時の昇順、同一日時の場合はメッセージIDの昇順で扱います。
+同じチャンネルの既読済みの投稿、自分の投稿、削除済みの投稿も指定できます。
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param channelId チャンネルUUID
@@ -575,6 +584,9 @@ func (a *NotificationAPIService) ReadChannelExecute(r NotificationAPIReadChannel
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.until != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "until", r.until, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1176,7 +1188,10 @@ TextMessageとして各種イベントが`type`と`body`を持つJSONとして�
 
 対象: 自分
 
-+ `id`: 読んだチャンネルId
++ `id`: 読んだチャンネルID
++ `until`: 範囲指定時の既読の終点（このメッセージを含む）。省略時はチャンネル全体が対象
+  - `id`: メッセージID
+  - `createdAt`: メッセージの作成日時（RFC 3339）
 
 ### `STAMP_CREATED`
 スタンプが新しく追加された。
