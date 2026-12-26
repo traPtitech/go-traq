@@ -1650,7 +1650,7 @@ type MessageAPISearchMessagesRequest struct {
 	sort           *string
 }
 
-// 検索ワード Simple-Query-String-Syntaxをパースして検索します
+// 検索文字列。 &#x60;\&quot;&#x60; で囲んだ文字列は、空白や記号も含めてそのまま検索します。 引用符内で &#x60;\&quot;&#x60; や &#x60;\\&#x60; 自体を検索するには、それぞれ &#x60;\\\&quot;&#x60;、&#x60;\\\\&#x60; と書きます。 例えば、&#x60;\&quot;a\\\&quot;b\&quot;&#x60; で &#x60;a\&quot;b&#x60; を検索できます。  - NOT検索: 語句の前に &#x60;-&#x60; を付けて除外できます。 - AND検索: 語句の間を半角スペースまたは &#x60;+&#x60; で区切ることで、全ての語句を含む投稿を検索できます。 - OR検索: &#x60;|&#x60; で繋いだ語句のうち、少なくとも一つを含む投稿を検索できます。 - グループ: &#x60;()&#x60; を使って条件をまとめることができます。
 func (r MessageAPISearchMessagesRequest) Word(word string) MessageAPISearchMessagesRequest {
 	r.word = &word
 	return r

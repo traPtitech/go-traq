@@ -1056,7 +1056,7 @@ import (
 )
 
 func main() {
-	word := ""phrase match" +(foo | bar) -baz" // string | 検索ワード Simple-Query-String-Syntaxをパースして検索します  (optional)
+	word := ""release v1.2" +(foo | bar) -baz" // string | 検索文字列。 `\"` で囲んだ文字列は、空白や記号も含めてそのまま検索します。 引用符内で `\"` や `\\` 自体を検索するには、それぞれ `\\\"`、`\\\\` と書きます。 例えば、`\"a\\\"b\"` で `a\"b` を検索できます。  - NOT検索: 語句の前に `-` を付けて除外できます。 - AND検索: 語句の間を半角スペースまたは `+` で区切ることで、全ての語句を含む投稿を検索できます。 - OR検索: `|` で繋いだ語句のうち、少なくとも一つを含む投稿を検索できます。 - グループ: `()` を使って条件をまとめることができます。  (optional)
 	after := time.Now() // time.Time | 投稿日時が指定日時より後 (optional)
 	before := time.Now() // time.Time | 投稿日時が指定日時より前 (optional)
 	in := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | メッセージが投稿されたチャンネル (optional)
@@ -1096,7 +1096,7 @@ Other parameters are passed through a pointer to a apiSearchMessagesRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **word** | **string** | 検索ワード Simple-Query-String-Syntaxをパースして検索します  | 
+ **word** | **string** | 検索文字列。 &#x60;\&quot;&#x60; で囲んだ文字列は、空白や記号も含めてそのまま検索します。 引用符内で &#x60;\&quot;&#x60; や &#x60;\\&#x60; 自体を検索するには、それぞれ &#x60;\\\&quot;&#x60;、&#x60;\\\\&#x60; と書きます。 例えば、&#x60;\&quot;a\\\&quot;b\&quot;&#x60; で &#x60;a\&quot;b&#x60; を検索できます。  - NOT検索: 語句の前に &#x60;-&#x60; を付けて除外できます。 - AND検索: 語句の間を半角スペースまたは &#x60;+&#x60; で区切ることで、全ての語句を含む投稿を検索できます。 - OR検索: &#x60;|&#x60; で繋いだ語句のうち、少なくとも一つを含む投稿を検索できます。 - グループ: &#x60;()&#x60; を使って条件をまとめることができます。  | 
  **after** | **time.Time** | 投稿日時が指定日時より後 | 
  **before** | **time.Time** | 投稿日時が指定日時より前 | 
  **in** | **string** | メッセージが投稿されたチャンネル | 
