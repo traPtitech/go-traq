@@ -32,8 +32,10 @@ type UnreadChannel struct {
 	Since time.Time `json:"since"`
 	// チャンネルの最新の未読メッセージの日時
 	UpdatedAt time.Time `json:"updatedAt"`
-	// そのチャンネルの未読の中で最も古いメッセージのid
+	// チャンネルの最古の未読メッセージのID。同時刻の場合は最小のID
 	OldestMessageId string `json:"oldestMessageId"`
+	// チャンネルの最新の未読メッセージのID。同時刻の場合は最大のID
+	LatestMessageId string `json:"latestMessageId"`
 }
 
 type _UnreadChannel UnreadChannel
@@ -42,7 +44,7 @@ type _UnreadChannel UnreadChannel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUnreadChannel(channelId string, count int32, noticeable bool, since time.Time, updatedAt time.Time, oldestMessageId string) *UnreadChannel {
+func NewUnreadChannel(channelId string, count int32, noticeable bool, since time.Time, updatedAt time.Time, oldestMessageId string, latestMessageId string) *UnreadChannel {
 	this := UnreadChannel{}
 	this.ChannelId = channelId
 	this.Count = count
@@ -50,6 +52,7 @@ func NewUnreadChannel(channelId string, count int32, noticeable bool, since time
 	this.Since = since
 	this.UpdatedAt = updatedAt
 	this.OldestMessageId = oldestMessageId
+	this.LatestMessageId = latestMessageId
 	return &this
 }
 
@@ -205,6 +208,30 @@ func (o *UnreadChannel) SetOldestMessageId(v string) {
 	o.OldestMessageId = v
 }
 
+// GetLatestMessageId returns the LatestMessageId field value
+func (o *UnreadChannel) GetLatestMessageId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.LatestMessageId
+}
+
+// GetLatestMessageIdOk returns a tuple with the LatestMessageId field value
+// and a boolean to check if the value has been set.
+func (o *UnreadChannel) GetLatestMessageIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.LatestMessageId, true
+}
+
+// SetLatestMessageId sets field value
+func (o *UnreadChannel) SetLatestMessageId(v string) {
+	o.LatestMessageId = v
+}
+
 func (o UnreadChannel) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -221,6 +248,7 @@ func (o UnreadChannel) ToMap() (map[string]interface{}, error) {
 	toSerialize["since"] = o.Since
 	toSerialize["updatedAt"] = o.UpdatedAt
 	toSerialize["oldestMessageId"] = o.OldestMessageId
+	toSerialize["latestMessageId"] = o.LatestMessageId
 	return toSerialize, nil
 }
 
@@ -235,6 +263,7 @@ func (o *UnreadChannel) UnmarshalJSON(data []byte) (err error) {
 		"since",
 		"updatedAt",
 		"oldestMessageId",
+		"latestMessageId",
 	}
 
 	allProperties := make(map[string]interface{})

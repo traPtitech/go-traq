@@ -9,13 +9,14 @@ Name | Type | Description | Notes
 **Noticeable** | **bool** | 自分宛てメッセージが含まれているかどうか | 
 **Since** | **time.Time** | チャンネルの最古の未読メッセージの日時 | 
 **UpdatedAt** | **time.Time** | チャンネルの最新の未読メッセージの日時 | 
-**OldestMessageId** | **string** | そのチャンネルの未読の中で最も古いメッセージのid | 
+**OldestMessageId** | **string** | チャンネルの最古の未読メッセージのID。同時刻の場合は最小のID | 
+**LatestMessageId** | **string** | チャンネルの最新の未読メッセージのID。同時刻の場合は最大のID | 
 
 ## Methods
 
 ### NewUnreadChannel
 
-`func NewUnreadChannel(channelId string, count int32, noticeable bool, since time.Time, updatedAt time.Time, oldestMessageId string, ) *UnreadChannel`
+`func NewUnreadChannel(channelId string, count int32, noticeable bool, since time.Time, updatedAt time.Time, oldestMessageId string, latestMessageId string, ) *UnreadChannel`
 
 NewUnreadChannel instantiates a new UnreadChannel object
 This constructor will assign default values to properties that have it defined,
@@ -148,6 +149,26 @@ and a boolean to check if the value has been set.
 `func (o *UnreadChannel) SetOldestMessageId(v string)`
 
 SetOldestMessageId sets OldestMessageId field to given value.
+
+
+### GetLatestMessageId
+
+`func (o *UnreadChannel) GetLatestMessageId() string`
+
+GetLatestMessageId returns the LatestMessageId field if non-nil, zero value otherwise.
+
+### GetLatestMessageIdOk
+
+`func (o *UnreadChannel) GetLatestMessageIdOk() (*string, bool)`
+
+GetLatestMessageIdOk returns a tuple with the LatestMessageId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestMessageId
+
+`func (o *UnreadChannel) SetLatestMessageId(v string)`
+
+SetLatestMessageId sets LatestMessageId field to given value.
 
 
 
