@@ -23,8 +23,8 @@ var _ MappedNullable = &Channel{}
 type Channel struct {
 	// チャンネルUUID
 	Id string `json:"id"`
-	// 親チャンネルUUID
-	ParentId NullableString `json:"parentId"`
+	// 親チャンネルUUID。ルートチャンネルの場合は `00000000-0000-0000-0000-000000000000` を返します。
+	ParentId string `json:"parentId"`
 	// チャンネルがアーカイブされているかどうか
 	Archived bool `json:"archived"`
 	// 強制通知チャンネルかどうか
@@ -43,7 +43,7 @@ type _Channel Channel
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewChannel(id string, parentId NullableString, archived bool, force bool, topic string, name string, children []string) *Channel {
+func NewChannel(id string, parentId string, archived bool, force bool, topic string, name string, children []string) *Channel {
 	this := Channel{}
 	this.Id = id
 	this.ParentId = parentId
@@ -88,29 +88,27 @@ func (o *Channel) SetId(v string) {
 }
 
 // GetParentId returns the ParentId field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *Channel) GetParentId() string {
-	if o == nil || o.ParentId.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.ParentId.Get()
+	return o.ParentId
 }
 
 // GetParentIdOk returns a tuple with the ParentId field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Channel) GetParentIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.ParentId.Get(), o.ParentId.IsSet()
+	return &o.ParentId, true
 }
 
 // SetParentId sets field value
 func (o *Channel) SetParentId(v string) {
-	o.ParentId.Set(&v)
+	o.ParentId = v
 }
 
 // GetArchived returns the Archived field value
@@ -244,7 +242,7 @@ func (o Channel) MarshalJSON() ([]byte, error) {
 func (o Channel) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["parentId"] = o.ParentId.Get()
+	toSerialize["parentId"] = o.ParentId
 	toSerialize["archived"] = o.Archived
 	toSerialize["force"] = o.Force
 	toSerialize["topic"] = o.Topic

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | チャンネルUUID | 
-**ParentId** | **NullableString** | 親チャンネルUUID | 
+**ParentId** | **string** | 親チャンネルUUID。ルートチャンネルの場合は &#x60;00000000-0000-0000-0000-000000000000&#x60; を返します。 | 
 **Archived** | **bool** | チャンネルがアーカイブされているかどうか | 
 **Force** | **bool** | 強制通知チャンネルかどうか | 
 **Topic** | **string** | チャンネルトピック | 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewChannel
 
-`func NewChannel(id string, parentId NullableString, archived bool, force bool, topic string, name string, children []string, ) *Channel`
+`func NewChannel(id string, parentId string, archived bool, force bool, topic string, name string, children []string, ) *Channel`
 
 NewChannel instantiates a new Channel object
 This constructor will assign default values to properties that have it defined,
@@ -71,16 +71,6 @@ and a boolean to check if the value has been set.
 SetParentId sets ParentId field to given value.
 
 
-### SetParentIdNil
-
-`func (o *Channel) SetParentIdNil(b bool)`
-
- SetParentIdNil sets the value for ParentId to be an explicit nil
-
-### UnsetParentId
-`func (o *Channel) UnsetParentId()`
-
-UnsetParentId ensures that no value is present for ParentId, not even an explicit nil
 ### GetArchived
 
 `func (o *Channel) GetArchived() bool`
