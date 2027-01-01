@@ -344,10 +344,17 @@ func (a *WebhookAPIService) DeleteWebhookExecute(r WebhookAPIDeleteWebhookReques
 }
 
 type WebhookAPIDeleteWebhookMessageRequest struct {
-	ctx        context.Context
-	ApiService *WebhookAPIService
-	webhookId  string
-	messageId  string
+	ctx            context.Context
+	ApiService     *WebhookAPIService
+	webhookId      string
+	messageId      string
+	xTRAQSignature *string
+}
+
+// 削除するメッセージのID(小文字・ハイフン付きのUUID文字列)を、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの
+func (r WebhookAPIDeleteWebhookMessageRequest) XTRAQSignature(xTRAQSignature string) WebhookAPIDeleteWebhookMessageRequest {
+	r.xTRAQSignature = &xTRAQSignature
+	return r
 }
 
 func (r WebhookAPIDeleteWebhookMessageRequest) Execute() (*http.Response, error) {
@@ -358,7 +365,9 @@ func (r WebhookAPIDeleteWebhookMessageRequest) Execute() (*http.Response, error)
 DeleteWebhookMessage Webhookの投稿メッセージを削除
 
 指定されたWebhookが投稿したメッセージを削除します。
+`X-TRAQ-Signature`ヘッダーが必須です。
 アーカイブされているチャンネルのメッセージを削除することはできません。
+このAPIでは、SecretのないWebhookのメッセージを削除することはできません。
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param webhookId WebhookUUID
@@ -394,6 +403,9 @@ func (a *WebhookAPIService) DeleteWebhookMessageExecute(r WebhookAPIDeleteWebhoo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.xTRAQSignature == nil {
+		return nil, reportError("xTRAQSignature is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -412,6 +424,7 @@ func (a *WebhookAPIService) DeleteWebhookMessageExecute(r WebhookAPIDeleteWebhoo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-TRAQ-Signature", r.xTRAQSignature, "simple", "")
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return nil, err

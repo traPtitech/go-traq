@@ -223,7 +223,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWebhookMessage
 
-> DeleteWebhookMessage(ctx, webhookId, messageId).Execute()
+> DeleteWebhookMessage(ctx, webhookId, messageId).XTRAQSignature(xTRAQSignature).Execute()
 
 Webhookの投稿メッセージを削除
 
@@ -244,10 +244,11 @@ import (
 func main() {
 	webhookId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | WebhookUUID
 	messageId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | メッセージUUID
+	xTRAQSignature := "xTRAQSignature_example" // string | 削除するメッセージのID(小文字・ハイフン付きのUUID文字列)を、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの
 
 	configuration := traq.NewConfiguration()
 	apiClient := traq.NewAPIClient(configuration)
-	r, err := apiClient.WebhookAPI.DeleteWebhookMessage(context.Background(), webhookId, messageId).Execute()
+	r, err := apiClient.WebhookAPI.DeleteWebhookMessage(context.Background(), webhookId, messageId).XTRAQSignature(xTRAQSignature).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WebhookAPI.DeleteWebhookMessage``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -273,6 +274,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **xTRAQSignature** | **string** | 削除するメッセージのID(小文字・ハイフン付きのUUID文字列)を、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの | 
 
 ### Return type
 
@@ -280,7 +282,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[OAuth2](../README.md#OAuth2), [bearerAuth](../README.md#bearerAuth)
+No authorization required
 
 ### HTTP request headers
 
