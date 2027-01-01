@@ -1061,7 +1061,7 @@ type WebhookAPIPostWebhookRequest struct {
 	body           *string
 }
 
-// リクエストボディシグネチャ(Secretが設定されている場合は必須)
+// リクエストボディを、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの(Secretが設定されている場合は必須)
 func (r WebhookAPIPostWebhookRequest) XTRAQSignature(xTRAQSignature string) WebhookAPIPostWebhookRequest {
 	r.xTRAQSignature = &xTRAQSignature
 	return r

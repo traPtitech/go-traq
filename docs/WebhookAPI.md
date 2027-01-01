@@ -675,7 +675,7 @@ import (
 
 func main() {
 	webhookId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | WebhookUUID
-	xTRAQSignature := "xTRAQSignature_example" // string | リクエストボディシグネチャ(Secretが設定されている場合は必須) (optional)
+	xTRAQSignature := "xTRAQSignature_example" // string | リクエストボディを、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの(Secretが設定されている場合は必須) (optional)
 	xTRAQChannelId := "xTRAQChannelId_example" // string | 投稿先のチャンネルID(変更する場合) (optional)
 	embed := int32(56) // int32 | メンション・チャンネルリンクを自動埋め込みする場合に1を指定する (optional) (default to 0)
 	body := "body_example" // string |  (optional)
@@ -706,7 +706,7 @@ Other parameters are passed through a pointer to a apiPostWebhookRequest struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **xTRAQSignature** | **string** | リクエストボディシグネチャ(Secretが設定されている場合は必須) | 
+ **xTRAQSignature** | **string** | リクエストボディを、WebhookのSecretを鍵としてHMAC-SHA1で計算し、16進数にしたもの(Secretが設定されている場合は必須) | 
  **xTRAQChannelId** | **string** | 投稿先のチャンネルID(変更する場合) | 
  **embed** | **int32** | メンション・チャンネルリンクを自動埋め込みする場合に1を指定する | [default to 0]
  **body** | **string** |  | 
